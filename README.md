@@ -37,13 +37,17 @@ Prepara la configuración local:
 cp .env.example .env
 ```
 
-Edita `.env` y cambia `DB_PASS` y `MYSQL_ROOT_PASSWORD` por contraseñas propias. La aplicación no incluye una contraseña predeterminada. Con Docker Compose, inicia la aplicación y la base de datos:
+Edita `.env` y cambia `DB_PASS` y `MYSQL_ROOT_PASSWORD` por contraseñas propias. La aplicación no incluye una contraseña predeterminada. Configura también `COMPOSE_PROJECT_NAME` con un identificador único en minúsculas para el proyecto Docker. Este valor determina el prefijo de los contenedores, la red y el volumen de la base de datos; por ejemplo, `taskflow` genera recursos con el prefijo `taskflow`.
+
+Los puertos publicados se pueden ajustar mediante `APP_PORT`, `DB_EXTERNAL_PORT` y `PHPMYADMIN_PORT`. Esto permite ejecutar varios proyectos en el mismo equipo asignando un identificador y puertos distintos a cada uno. Los valores predeterminados son 8001, 3306 y 8080, respectivamente.
+
+Con Docker Compose, inicia la aplicación y la base de datos:
 
 ```bash
-docker compose up --build
+docker compose up --build -d
 ```
 
-Abre [http://localhost:8001](http://localhost:8001). phpMyAdmin está disponible en [http://localhost:8080](http://localhost:8080). El esquema inicial de usuarios en `database/schema.sql` se importa cuando MySQL crea su volumen por primera vez.
+Abre `http://localhost:${APP_PORT}` (por defecto, `http://localhost:8001`). phpMyAdmin está disponible en `http://localhost:${PHPMYADMIN_PORT}` (por defecto, `http://localhost:8080`). El esquema inicial de usuarios en `database/schema.sql` se importa cuando MySQL crea su volumen por primera vez.
 
 Si no usas Docker, configura un servidor PHP con los módulos requeridos por el proyecto y una base MySQL. Define las variables `APP_NAME`, `APP_ENV`, `BASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` en el entorno del servidor, importa `database/schema.sql` y configura el directorio público para servir `app/public/`. Para compilar los recursos después de modificarlos, ejecuta `npm run build` desde la raíz.
 
