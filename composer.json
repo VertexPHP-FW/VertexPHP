@@ -1,8 +1,7 @@
 
 {
     "name": "vertexphp-fw/vertexphp",
-    "description": "VertexPHP Framework - PHP application starter",
-    "version" : "0.1.4.1",
+    "description": "VertexPHP Framework - PHP application starter",    
     "type": "project",
     "keywords": [
         "php",
