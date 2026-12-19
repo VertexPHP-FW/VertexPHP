@@ -6,8 +6,4 @@ otros/
 !.env.example
 vendor/
 .vscode/
-<<<<<<< HEAD
 *.zip
-=======
-*.zip
->>>>>>> 20b136b2c0ec3d1596a5ab272d1cbb41dc6fe937
