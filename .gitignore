@@ -5,4 +5,5 @@ otros/
 .env.*
 !.env.example
 vendor/
-
+.vscode/
+*.zip
