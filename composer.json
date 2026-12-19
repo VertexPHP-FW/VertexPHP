@@ -1,7 +1,7 @@
 
 {
     "name": "vertexphp-fw/vertexphp",
-    "description": "VertexPHP Framework - PHP application starter",
+    "description": "VertexPHP Framework - PHP application starter",    
     "type": "project",
     "keywords": [
         "php",
